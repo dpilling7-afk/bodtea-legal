@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A workout for you · BodTea</title>
+<meta name="description" content="A friend sent you a workout to open in BodTea.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#F7F5F9;--paper:#FFFFFF;--ink:#2A1F2D;--muted:#6E6272;--accent:#8E3B5F;--line:#E6DFE8;--hero:#332339;--onHero:#F7EEF4;--warn:#FFF3C4;--warnInk:#5C4400}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17121A;--paper:#211A25;--ink:#F1EAF3;--muted:#B5A9B9;--accent:#E59AB8;--line:#3A2F3F;--hero:#2B1F31;--onHero:#F7EEF4;--warn:#4A3B00;--warnInk:#FFE9A6}}
+:root[data-theme="dark"]{--bg:#17121A;--paper:#211A25;--ink:#F1EAF3;--muted:#B5A9B9;--accent:#E59AB8;--line:#3A2F3F;--hero:#2B1F31;--onHero:#F7EEF4;--warn:#4A3B00;--warnInk:#FFE9A6}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+header{background:var(--hero);color:var(--onHero)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.brand{font:600 24px/1 Georgia,"Times New Roman",serif;color:var(--onHero);text-decoration:none;letter-spacing:-.3px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--onHero);text-decoration:none;padding:10px 12px;border-radius:999px;font-size:14px;font-weight:600;opacity:.85}
+nav a[aria-current="page"]{background:rgba(255,255,255,.14);opacity:1}
+main{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px 22px;margin:24px auto}
+h1{font:600 34px/1.15 Georgia,"Times New Roman",serif;margin:0 0 16px;letter-spacing:-.5px}
+h2{font-size:19px;line-height:1.3;margin:32px 0 8px}
+p,ul{margin:0 0 14px}ul{padding-left:22px}li{margin:4px 0}
+a{color:var(--accent);text-underline-offset:3px}
+code{font-size:.9em;background:var(--bg);padding:1px 5px;border-radius:5px}
+.draft{background:var(--warn);color:var(--warnInk);border-radius:12px;padding:12px 14px;margin-bottom:20px;font-size:14px}
+.cards{display:grid;gap:12px;margin-top:20px}
+.cards a{display:block;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.cards strong{display:block;color:var(--accent);font-size:17px}
+footer{color:var(--muted);font-size:13px;padding-bottom:32px}
+@media (max-width:520px){main{padding:22px 16px;border-radius:16px}h1{font-size:28px}}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:17px;border-radius:18px;padding:16px 18px;margin:0 0 12px}
+.btn.main{background:var(--accent);color:var(--paper)}
+.btn.plain{border:1px solid var(--line);color:var(--ink)}
+.workouts{list-style:none;padding:0;margin:0 0 20px}
+.workouts li{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 8px;font-weight:700}
+.small{color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">BodTea</a><nav aria-label="Legal pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></div></header>
+<div class="wrap">
+<main>
+<h1 id="title">A workout for you</h1>
+<div id="ready" hidden>
+<p id="lead">A friend sent you this to train together. Open it in BodTea to save it or start it.</p>
+<ul class="workouts" id="workouts"></ul>
+<a class="btn main" id="open" href="#">Open in BodTea</a>
+<a class="btn plain" href="https://apps.apple.com/app/apple-store/id6837797238">Get BodTea on the App Store</a>
+<p class="small">New to BodTea? Get the app first, then come back and tap this link again.</p>
+<p class="small">The workout travels inside the link itself. This page doesn't store it or send it anywhere.</p>
+</div>
+<div id="missing">
+<p>This link is missing its workout. Ask your friend to send it again.</p>
+<a class="btn plain" href="https://apps.apple.com/app/apple-store/id6837797238">Get BodTea on the App Store</a>
+</div>
+<noscript><p class="small">This page needs JavaScript to hand the workout to the app.</p></noscript>
+</main>
+<footer>© 2026 TheAppGroup Ltd · BodTea is general fitness and food guidance, not medical advice.</footer>
+</div>
+<script>
+(function () {
+  // The workout is the text after "#p=". It is only ever passed on to the app, and names are shown as plain text.
+  var match = /[#&]p=([^&#\s]+)/.exec(location.hash);
+  if (!match || match[1].length > 6000 || !/^1;/.test(match[1])) return;
+  var payload = match[1], names = [];
+  payload.split(';').forEach(function (section) {
+    if (section.indexOf('r:') !== 0) return;
+    try { var name = decodeURIComponent(section.split(':')[1] || '').replace(/\s+/g, ' ').trim().slice(0, 60); if (name) names.push(name); } catch (e) {}
+  });
+  if (!names.length) return;
+  var list = document.getElementById('workouts');
+  names.slice(0, 8).forEach(function (name) { var li = document.createElement('li'); li.textContent = name; list.appendChild(li); });
+  if (names.length > 1) {
+    document.getElementById('title').textContent = 'Workouts for you';
+    document.getElementById('lead').textContent = 'A friend sent you these to train together. Open them in BodTea to save them or start one.';
+  }
+  document.getElementById('open').setAttribute('href', 'bodytea://share?p=' + payload);
+  document.getElementById('missing').hidden = true;
+  document.getElementById('ready').hidden = false;
+})();
+</script>
+</body>
+</html>
